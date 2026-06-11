@@ -7,12 +7,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.infojurusanunila.ui.screen.DetailScreen
+import com.example.infojurusanunila.ui.screen.FavoriteScreen
 import com.example.infojurusanunila.ui.screen.HomeScreen
+import com.example.infojurusanunila.ui.screen.SplashScreen
 import com.example.infojurusanunila.ui.viewmodel.FakultasViewModel
 
-// Route constants — hindari typo dengan konstanta
+// Route constants
 object Routes {
+    const val SPLASH = "splash"
     const val HOME = "home"
+    const val FAVORITE = "favorite"
     const val DETAIL = "detail/{fakultasId}"
     fun detailRoute(id: Int) = "detail/$id"
 }
@@ -23,16 +27,38 @@ fun AppNavigation(viewModel: FakultasViewModel) {
 
     NavHost(
         navController = navController,
-        startDestination = Routes.HOME
+        startDestination = Routes.SPLASH
     ) {
+        composable(Routes.SPLASH) {
+            SplashScreen(onNavigateToHome = {
+                navController.navigate(Routes.HOME) {
+                    popUpTo(Routes.SPLASH) { inclusive = true }
+                }
+            })
+        }
+
         composable(Routes.HOME) {
             HomeScreen(
                 viewModel = viewModel,
                 onFakultasClick = { fakultasId ->
                     navController.navigate(Routes.detailRoute(fakultasId))
+                },
+                onNavigateToFavorites = {
+                    navController.navigate(Routes.FAVORITE)
                 }
             )
         }
+
+        composable(Routes.FAVORITE) {
+            FavoriteScreen(
+                viewModel = viewModel,
+                onFakultasClick = { fakultasId ->
+                    navController.navigate(Routes.detailRoute(fakultasId))
+                },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
         composable(
             route = Routes.DETAIL,
             arguments = listOf(navArgument("fakultasId") { type = NavType.IntType })
