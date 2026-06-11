@@ -12,12 +12,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 
 @Composable
@@ -36,27 +36,28 @@ fun SplashScreen(onNavigateToHome: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White),
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        Color.White,
+                        Color(0xFFBBDEFB) // Biru muda soft (Unila vibes)
+                    )
+                )
+            ),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.alpha(contentAlpha.value)
         ) {
-            AsyncImage(
-                model = "https://lpmpp.unila.ac.id/wp-content/uploads/2023/11/cropped-cropped-logo-unila-resmi-1.png",
-                contentDescription = "Logo Unila",
-                modifier = Modifier.size(320.dp) // Ukuran diperbesar lebih mantap
-            )
-            
-            Spacer(modifier = Modifier.height(16.dp))
-            
             Text(
                 text = "KenalUnila",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontWeight = FontWeight.ExtraBold,
+                style = MaterialTheme.typography.displayLarge.copy(
+                    fontSize = 64.sp,
+                    fontWeight = FontWeight.Black,
                     fontFamily = FontFamily.SansSerif,
-                    color = Color(0xFF1A237E)
+                    color = Color(0xFF1A237E),
+                    letterSpacing = 2.sp
                 )
             )
         }
